@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Clash Royale - Galería de Cartas</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Rajdhani:wght@400;500;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <canvas id="particles"></canvas>
+
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-crown">👑</span>
+        <span class="logo-text">CLASH<em>ROYALE</em></span>
+        <span class="logo-tag">CARDS</span>
+      </div>
+      <nav class="nav">
+        <button class="nav-btn active" data-section="cards">⚔️ Biblioteca de Cartas</button>
+      </nav>
+      <div class="api-status">
+        <span class="status-dot"></span>
+        <span>Cartas Activas</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="section-cards" class="section active">
+      <div class="hero">
+        <div id="heroDeco" class="hero-deco"></div>
+        <div class="hero-content">
+          <h1>Explora las Cartas</h1>
+          <p>Consulta estadísticas y detalles de todas las unidades</p>
+          <div class="card-stats-summary">
+            <div class="stat-item">
+              <span id="totalCards" class="stat-value">...</span>
+              <span class="stat-label">Cartas Totales</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="cardSearch" placeholder="Buscar carta por nombre..."/>
+        </div>
+        <div class="filters-row">
+          <div class="filter-group">
+            <button class="filter-btn active" data-filter="all">Todas</button>
+            <button class="filter-btn" data-filter="Common">Comunes</button>
+            <button class="filter-btn" data-filter="Rare">Especiales</button>
+            <button class="filter-btn" data-filter="Epic">Épicas</button>
+            <button class="filter-btn" data-filter="Legendary">Legendarias</button>
+            <button class="filter-btn" data-filter="Champion">Campeones</button>
+          </div>
+          <select id="sortCards" class="sort-select">
+            <option value="name">Ordenar por Nombre</option>
+            <option value="elixir">Menor Elixir</option>
+            <option value="elixir-desc">Mayor Elixir</option>
+            <option value="rarity">Por Rareza</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="cardsGrid" class="cards-grid"></div>
+    </section>
+  </main>
+
+  <div id="cardModal" class="modal">
+    <div class="modal-overlay"></div>
+    <div class="modal-container">
+      <button id="modalClose" class="modal-close">&times;</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
